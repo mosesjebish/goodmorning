@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BROADSHEET v4 — Calm Daily Edition (GitHub Pages Ready)</title>
+  <style>
+    /* =====================================================================
+       BROADSHEET v3 DESIGN SYSTEM (100% OFFLINE, ZERO EXTERNAL DEPENDENCIES)
+       Palette: Warm Paper #F7F5F0 | Surface #EFECE5 | Charcoal Ink #1A1A1A
+                Muted Ink #5A574F | Hairline #DFDBD2
+                Forest Sage #3E5649 | Muted Ochre #9A6B26 (warnings only)
+       ===================================================================== */
+    :root {
+      --paper: #F7F5F0;
+      --paper-elevated: #FDFBF7;
+      --surface: #EFECE5;
+      --ink: #1A1A1A;
+      --ink-muted: #5A574F;
+      --hairline: #DFDBD2;
+      --sage: #3E5649;
+      --sage-soft: #E8EFEA;
+      --ochre: #9A6B26;
+      --ochre-soft: #F5EEE1;
+      --font-serif: Georgia, 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --max-width: 960px;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    /* Subtle tactile paper texture without external images */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: radial-gradient(#1A1A1A 0.5px, transparent 0.5px);
+      background-size: 6px 6px;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 20px 64px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 14px 48px; }
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-mono { font-family: var(--font-mono); }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); border: 0;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-elevated);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink-muted); background: var(--surface); }
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--paper);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+    }
+    .btn-sage:hover { background: #31453a; border-color: #31453a; color: var(--paper); }
+    .btn-outline-sage {
+      border-color: var(--sage);
+      color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .btn-outline-sage:hover { background: #dce7df; border-color: var(--sage); }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+    }
+    .btn-ghost:hover { color: var(--ink); background: var(--surface); border-color: var(--hairline); }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .top-left, .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-elevated);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
+    }
+    .pill-warning {
+      border-color: rgba(154, 107, 38, 0.5);
+      background: var(--ochre-soft);
+      color: var(--ochre);
+    }
+    .budget-select, .intent-select {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-elevated);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 5.2vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+    .masthead-sub {
+      margin: 6px 0 4px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+    .masthead-date {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    .sync-status-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-elevated);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sync-badge.is-live { border-color: rgba(62,86,73,0.45); background: var(--sage-soft); color: var(--sage); }
+    .sync-badge.is-warn { border-color: rgba(154,107,38,0.45); background: var(--ochre-soft); color: var(--ochre); }
+    .feed-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feed-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feed-url-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .rule-double {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      height: 5px;
+      margin-top: 15px;
+    }
+
+    /* Banners */
+    .banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.45;
+      animation: calmIn 180ms ease-out;
+    }
+    .banner-ochre {
+      border-color: rgba(154, 107, 38, 0.45);
+      background: var(--ochre-soft);
+      color: var(--ochre);
+    }
+    .banner-sage {
+      border-color: rgba(62, 86, 73, 0.35);
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    /* Anti-Rabbit-Hole Search Wrapper */
+    .search-wrapper {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+    .search-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .search-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .search-input::placeholder { color: #847f75; }
+
+    /* Editorial Gatekeeper Card (Ochre) */
+    .gatekeeper-card {
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(154, 107, 38, 0.55);
+      background: var(--ochre-soft);
+      animation: calmIn 200ms ease-out;
+    }
+    .gatekeeper-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ochre);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .gatekeeper-reason {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .gatekeeper-reassure {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .gatekeeper-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Search Results Box */
+    .search-results-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper-elevated);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 130ms ease;
+    }
+    .chip:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: var(--paper);
+    }
+    .chip .chip-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--hairline);
+    }
+    .chip.active .chip-dot { background: #c0d6c7; }
+    .chip.done .chip-dot { background: #8dc49f; }
+
+    /* Broadsheet 2-Column Feed */
+    .feed-container {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .desk-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hairline);
+      padding: 8px 0;
+      margin-bottom: 12px;
+    }
+    .desk-title {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--ink);
+    }
+    .desk-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--sage);
+      border: 1px solid rgba(62, 86, 73, 0.35);
+      background: var(--sage-soft);
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .desk-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 700px) {
+      .desk-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .brief-card {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 4px;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background-color 140ms ease;
+    }
+    .brief-card:hover { background: rgba(239, 236, 229, 0.55); }
+    .brief-card.lead {
+      grid-column: 1 / -1;
+      padding: 20px 6px;
+    }
+    @media (min-width: 700px) {
+      .brief-card:not(.lead):nth-child(even) {
+        padding-right: 20px;
+        border-right: 1px solid var(--hairline);
+      }
+      .brief-card:not(.lead):nth-child(odd) {
+        padding-left: 20px;
+      }
+    }
+    .brief-card.is-read { opacity: 0.58; }
+    .brief-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .brief-num { font-weight: 600; color: var(--ink); }
+    .source-tag {
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .brief-headline {
+      margin: 2px 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.28;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .brief-card.lead .brief-headline {
+      font-size: clamp(1.35rem, 2.7vw, 1.68rem);
+      line-height: 1.22;
+    }
+    .brief-card.is-read .brief-headline {
+      text-decoration: line-through;
+      text-decoration-color: var(--hairline);
+    }
+    .brief-excerpt {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .brief-card.lead .brief-excerpt {
+      -webkit-line-clamp: 3;
+      font-size: 14.5px;
+    }
+    .brief-foot {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .brief-action { color: var(--sage); font-weight: 500; }
+
+    /* Footer */
+    .edition-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .edition-footer p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    /* Edition Closed Screen */
+    .closed-screen {
+      margin-top: 24px;
+      padding: 36px 24px;
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      text-align: center;
+      animation: calmIn 220ms ease-out;
+    }
+    .closed-stats {
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 700px;
+    }
+    .stat-card {
+      padding: 14px 12px;
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .nudge-card {
+      margin: 20px auto 0;
+      max-width: 600px;
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    /* Press & Hold Friction Override */
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+    .hold-btn-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: rgba(62, 86, 73, 0.25);
+      pointer-events: none;
+    }
+    .hold-btn-label { position: relative; z-index: 1; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(26, 26, 26, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper-elevated);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: 0 12px 32px rgba(26, 26, 26, 0.14);
+      animation: calmIn 180ms ease-out;
+    }
+    @media (max-width: 600px) {
+      .modal-panel { padding: 18px 16px; }
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Scratchpad List */
+    .scratch-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .scratch-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      z-index: 200;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      animation: calmIn 150ms ease-out;
+    }
+
+    @keyframes calmIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP UTILITY BAR -->
+    <header>
+      <div class="top-bar">
+        <div class="top-left">
+          <span class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Finite Edition</span>
+          </span>
+          <span id="timer-pill" class="pill" aria-live="polite">00:00 / 12:00 · 0/0 read</span>
+          <label for="budget-select" class="sr-only">Reading budget</label>
+          <select id="budget-select" class="budget-select" title="Session reading budget">
+            <option value="720" selected>12 min budget</option>
+            <option value="1200">20 min budget</option>
+            <option value="1800">30 min budget</option>
+            <option value="2700">45 min budget</option>
+            <option value="30">30s Demo</option>
+          </select>
+        </div>
+        <div class="top-right">
+          <button id="open-charter-btn" type="button" class="btn">Editorial Charter</button>
+          <button id="open-scratchpad-btn" type="button" class="btn">Deferred Scratchpad (0)</button>
+          <button id="reset-read-btn" type="button" class="btn">Reset Read State</button>
+          <button id="export-opml-btn" type="button" class="btn">Export OPML</button>
+          <button id="export-json-btn" type="button" class="btn">Export JSON</button>
+        </div>
+      </div>
+
+      <!-- MASTHEAD -->
+      <div class="masthead">
+        <h1>BROADSHEET</h1>
+        <p class="masthead-sub">Calm Daily Edition</p>
+        <p id="masthead-date" class="masthead-date">Thursday, December 31, 2026 · Morning Edition (Finite Edition)</p>
+        <div class="sync-status-bar" aria-live="polite">
+          <span id="sync-status-pill" class="sync-badge">OFFLINE ARCHIVE · Baseline</span>
+          <button id="refresh-edition-btn" type="button" class="btn" style="padding:3px 10px; font-size:10.5px;">Refresh Edition</button>
+          <button id="open-feeds-btn" type="button" class="btn" style="padding:3px 10px; font-size:10.5px;">Manage Feeds</button>
+        </div>
+        <div class="rule-double" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <!-- 15-MINUTE REFRESH COOLDOWN BANNER -->
+    <div id="cooldown-banner" class="banner banner-ochre hidden" role="status">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <span id="cooldown-text">You pulled an edition recently. Nothing urgent changes between presses — return to the real world.</span>
+        <button id="force-resync-btn" type="button" class="hold-btn" style="padding:5px 12px;">
+          <span id="force-resync-fill" class="hold-btn-fill"></span>
+          <span id="force-resync-label" class="hold-btn-label">Force Re-Sync Anyway (Hold 3s)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 75% TIME WARNING BANNER -->
+    <div id="time-warning-banner" class="banner banner-ochre hidden" role="status">
+      <strong>Time check:</strong> 75% of your reading budget has elapsed. Nothing urgent broke while you were offline — wrap up your current brief and step away.
+    </div>
+
+    <!-- SOFT ANTI-BLOAT BANNER -->
+    <div id="bloat-banner" class="banner banner-ochre hidden" role="status">
+      <strong>Anti-bloat note:</strong> You have more than 4 desks or 20 briefs active. Consider a Routine Preset or <em>3 Essentials</em> to stay focused and calm.
+    </div>
+
+    <!-- ANTI-RABBIT-HOLE SEARCH BAR & GUARDRAIL WRAPPER -->
+    <section class="search-wrapper" aria-label="Finite edition lookup">
+      <div class="search-top-meta">
+        <span id="lookup-label">Finite Edition Lookup · Neutral Sources Only · 3 of 3 lookups remaining</span>
+        <span>Press <code>/</code> to focus · <code>Esc</code> to clear</span>
+      </div>
+      <form id="search-form" class="search-form">
+        <label for="search-intent" class="sr-only">Lookup intent</label>
+        <select id="search-intent" class="intent-select" title="Intent">
+          <option value="Quick Fact Check">Quick Fact Check</option>
+          <option value="Local Civic Update">Local Civic Update</option>
+          <option value="Archived Brief">Archived Brief</option>
+        </select>
+        <label for="search-input" class="sr-only">Search finite edition</label>
+        <input
+          id="search-input"
+          type="text"
+          class="search-input"
+          placeholder="Look up a verified topic in this edition (e.g., athlone, rbi, eu trade, metro)..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-sage" style="padding:7px 14px; font-size:12px;">Look Up</button>
+        <button id="clear-search-btn" type="button" class="btn hidden">Clear</button>
+      </form>
+
+      <!-- Editorial Gatekeeper Card (Sensationalism / Open-Ended / Quota) -->
+      <div id="gatekeeper-card" class="gatekeeper-card hidden" role="alert">
+        <div id="gatekeeper-eyebrow" class="gatekeeper-eyebrow">Editorial Gatekeeper</div>
+        <p id="gatekeeper-reason" class="gatekeeper-reason"></p>
+        <p id="gatekeeper-reassure" class="gatekeeper-reassure">
+          Verified developments worth knowing are already printed inside this finite edition; speculation and outrage threads decay within 24 hours.
+        </p>
+        <div class="gatekeeper-actions">
+          <button id="gk-return-btn" type="button" class="btn btn-sage">Return to Today's Edition</button>
+          <button id="gk-show-anyway-btn" type="button" class="btn">Show Neutral Matches Anyway</button>
+          <button id="gk-unlock-hold-btn" type="button" class="hold-btn hidden">
+            <span id="gk-unlock-fill" class="hold-btn-fill"></span>
+            <span id="gk-unlock-label" class="hold-btn-label">Unlock 1 Extra Lookup (Hold 4s)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 90-second Time-in-Search Guardrail Banner -->
+      <div id="search-time-banner" class="banner banner-ochre hidden" role="status">
+        <strong>Time-in-search nudge:</strong> You’ve been inside lookup results for 90 seconds. Pick one brief to read or return to the printed grid.
+      </div>
+
+      <!-- Search Results Area -->
+      <div id="search-results-box" class="search-results-box hidden">
+        <div id="search-results-meta" class="banner banner-sage" style="margin-top:0;"></div>
+        <div id="search-results-list" class="desk-grid" style="margin-top:8px;"></div>
+        <div id="search-zero-state" class="hidden" style="padding:18px 10px; text-align:center;">
+          <p class="font-serif" style="margin:0 0 6px; font-size:18px;">Not in today's finite edition</p>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--ink-muted);">
+            Not in today's finite edition — usually a sign it isn't a verified milestone worth your attention right now.
+          </p>
+          <button id="save-scratchpad-btn" type="button" class="btn btn-outline-sage">Save to Tomorrow's Scratchpad</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN EDITION VIEW -->
+    <main id="edition-main">
+      <!-- ROUTINE PRESETS & DESK PICKER -->
+      <section class="controls-panel" aria-label="Desks and presets">
+        <div class="control-row">
+          <div class="control-group">
+            <span class="control-label">Presets:</span>
+            <button type="button" class="chip" data-preset="home-abroad">Home &amp; Abroad</button>
+            <button type="button" class="chip" data-preset="weekday-core">Weekday Core</button>
+            <button type="button" class="chip" data-preset="career-tech">Career &amp; Deep Tech</button>
+            <button type="button" class="chip" data-preset="weekend-offline">Weekend Offline</button>
+            <button type="button" class="chip" data-preset="all">Show All 13</button>
+          </div>
+          <div class="control-group">
+            <button id="density-toggle-btn" type="button" class="btn">5 Full Briefs</button>
+          </div>
+        </div>
+        <div class="control-row">
+          <div id="desk-chips" class="control-group" aria-label="Individual desks"></div>
+        </div>
+      </section>
+
+      <!-- FEED CONTAINER (13 DESKS x 5 BRIEFS) -->
+      <div id="feed-container" class="feed-container"></div>
+
+      <!-- EMPTY STATE -->
+      <div id="empty-desks-state" class="hidden" style="margin-top:32px; padding:40px 20px; text-align:center; border:1px dashed var(--hairline); border-radius:var(--radius); background:var(--paper-elevated);">
+        <p class="font-serif" style="margin:0 0 8px; font-size:20px;">No desks selected.</p>
+        <p style="margin:0 0 16px; font-size:13.5px; color:var(--ink-muted);">Select a preset above to assemble your finite morning edition.</p>
+        <button id="restore-home-btn" type="button" class="btn btn-sage">Load Home &amp; Abroad</button>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="edition-footer">
+        <p>— End of Morning Edition · Step away and enjoy the real world —</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          <button type="button" class="btn btn-ghost" id="close-now-btn">Close Edition Now</button>
+          <button type="button" class="btn btn-ghost" id="footer-charter-btn">Editorial Charter</button>
+          <button type="button" class="btn btn-ghost" id="footer-scratchpad-btn">Deferred Scratchpad</button>
+        </div>
+        <span class="font-mono" style="font-size:10.5px; color:var(--ink-muted);">
+          100% neutral press ratio · Zero infinite scroll · Zero autoplay · Zero social metrics
+        </span>
+      </footer>
+    </main>
+
+    <!-- EDITION CLOSED SCREEN -->
+    <section id="edition-closed" class="closed-screen hidden" aria-live="polite">
+      <p class="font-mono" style="margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:var(--sage);">
+        Edition Closed
+      </p>
+      <h2 id="closed-headline" class="font-serif" style="margin:0 0 10px; font-size:clamp(1.6rem, 4vw, 2.2rem); font-weight:500;">
+        You are caught up. Nothing urgent is hiding on YouTube, Reddit, or X.
+      </h2>
+      <p style="margin:0 auto; max-width:540px; font-size:14px; color:var(--ink-muted);">
+        Your daily reading budget has done its job. Everything worth knowing today is already behind you.
+      </p>
+
+      <div class="closed-stats">
+        <div class="stat-card">
+          <div id="stat-time" class="stat-val">00:00</div>
+          <div class="stat-lbl">Time Used</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-read" class="stat-val">0</div>
+          <div class="stat-lbl">Briefs Read</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-loops" class="stat-val">0</div>
+          <div class="stat-lbl">Loops Avoided</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-neutral" class="stat-val">100%</div>
+          <div class="stat-lbl">Neutral Press Ratio</div>
+        </div>
+      </div>
+
+      <div class="nudge-card">
+        <div>
+          <div class="font-mono" style="font-size:10px; text-transform:uppercase; letter-spacing:0.1em; color:var(--sage); margin-bottom:4px;">
+            Real-World Nudge
+          </div>
+          <div id="nudge-text" class="font-serif" style="font-size:18px; color:var(--ink);">
+            Take a short walk outside without headphones.
+          </div>
+        </div>
+        <button id="shuffle-nudge-btn" type="button" class="btn">Shuffle idea</button>
+      </div>
+
+      <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--hairline);">
+        <p class="font-mono" style="margin:0 0 10px; font-size:11px; color:var(--ink-muted);">
+          Need to reopen this edition? Press and hold for 4 seconds.
+        </p>
+        <button id="reopen-hold-btn" type="button" class="hold-btn">
+          <span id="reopen-hold-fill" class="hold-btn-fill"></span>
+          <span id="reopen-hold-label" class="hold-btn-label">Reopen Edition (Press &amp; Hold 4s)</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: DISTRACTION-FREE READER -->
+  <div id="reader-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reader-headline">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+            <span id="reader-desk" class="font-mono" style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage);"></span>
+            <span id="reader-tag" class="source-tag"></span>
+          </div>
+          <h2 id="reader-headline" class="modal-title" style="font-size:22px; line-height:1.25;"></h2>
+          <p id="reader-meta" class="font-mono" style="margin:6px 0 0; font-size:11px; color:var(--ink-muted);"></p>
+        </div>
+        <button id="close-reader-btn" type="button" class="btn">Esc · Close</button>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div class="font-mono" style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); margin-bottom:6px;">
+          The Gist
+        </div>
+        <p id="reader-gist" class="font-serif" style="margin:0; font-size:17px; line-height:1.58; color:var(--ink);"></p>
+      </div>
+
+      <div style="padding:14px 16px; background:var(--paper); border:1px solid var(--hairline); border-radius:var(--radius); margin-bottom:14px;">
+        <div class="font-mono" style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin-bottom:4px;">
+          Why it matters (or doesn't)
+        </div>
+        <p id="reader-why" class="font-serif" style="margin:0; font-style:italic; font-size:15.5px; line-height:1.5; color:var(--ink);"></p>
+      </div>
+
+      <div style="padding:10px 14px; background:var(--sage-soft); border:1px solid rgba(62,86,73,0.28); border-radius:var(--radius); margin-bottom:16px;">
+        <div class="font-mono" style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin-bottom:2px;">
+          Neutrality Note
+        </div>
+        <p id="reader-neutrality" style="margin:0; font-size:12.5px; color:var(--ink);"></p>
+      </div>
+
+      <div style="padding-top:14px; border-top:1px solid var(--hairline); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <a id="reader-source-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono" style="font-size:11px; color:var(--ink); text-decoration:underline; text-underline-offset:3px;">
+          Open original source ↗
+        </a>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="reader-mark-return-btn" type="button" class="btn">Mark Read &amp; Return to Edition</button>
+          <button id="reader-mark-next-btn" type="button" class="btn btn-sage">Mark Read &amp; Next Brief →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITORIAL CHARTER -->
+  <div id="charter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="charter-title">
+    <div class="modal-panel" style="max-width:740px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="charter-title" class="modal-title">Editorial Charter</h2>
+          <p class="font-mono" style="margin:4px 0 0; font-size:11px; color:var(--ink-muted);">
+            Neutrality standards, inclusion rules, and excluded sensationalist patterns.
+          </p>
+        </div>
+        <button id="close-charter-btn" type="button" class="btn">Esc · Close</button>
+      </div>
+
+      <p class="font-serif" style="margin:0 0 14px; font-size:16px; line-height:1.55;">
+        Broadsheet exists to keep you accurately informed while protecting your attention from algorithmic outrage and partisan capture. Every brief in this finite edition is drawn strictly from straight reporting, public agencies, regional newspapers of record, or primary engineering sources.
+      </p>
+
+      <div style="padding:14px 16px; background:var(--sage-soft); border:1px solid rgba(62,86,73,0.3); border-radius:var(--radius); margin-bottom:14px;">
+        <div class="font-mono" style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--sage); margin-bottom:6px;">
+          Included Source Standards
+        </div>
+        <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
+          <li><strong>Local Civic Press:</strong> Westmeath Independent &amp; Local Democracy Reporting Scheme notices for Athlone and the Midlands.</li>
+          <li><strong>Regional &amp; National Broadsheets:</strong> The Hindu, The Indian Express, and Livemint straight-news/economy bureaus.</li>
+          <li><strong>Public Service &amp; Wire Services:</strong> RTÉ News, BBC Sport/News, CSO, Nature, and official agency releases.</li>
+          <li><strong>Primary Engineering &amp; Craft:</strong> Kubernetes Blog, ThoughtWorks Insights, Lichess Blog, Hackaday.</li>
+        </ul>
+      </div>
+
+      <div style="padding:14px 16px; background:var(--ochre-soft); border:1px solid rgba(154,107,38,0.4); border-radius:var(--radius);">
+        <div class="font-mono" style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ochre); margin-bottom:6px;">
+          Explicitly Excluded Patterns
+        </div>
+        <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.55;">
+          <li>High-TRP shout-panel television debates and sensationalist "breaking" sirens.</li>
+          <li>Hyper-partisan or right-wing/left-wing ideological commentary mills.</li>
+          <li>Outrage aggregators, anonymous rumour threads, and viral social-clip farms.</li>
+          <li>Infinite-scroll social feeds (YouTube, Reddit, X/Twitter, TikTok, Instagram).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DEFERRED SCRATCHPAD -->
+  <div id="scratchpad-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="scratch-title">
+    <div class="modal-panel" style="max-width:580px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="scratch-title" class="modal-title">Deferred Scratchpad</h2>
+          <p class="font-mono" style="margin:4px 0 0; font-size:11px; color:var(--ink-muted);">
+            Saved zero-match lookups for calm review tomorrow. Zero external links.
+          </p>
+        </div>
+        <button id="close-scratchpad-btn" type="button" class="btn">Esc · Close</button>
+      </div>
+      <ul id="scratch-list" class="scratch-list"></ul>
+      <p id="scratch-empty" class="font-serif" style="margin:18px 0; text-align:center; color:var(--ink-muted); font-style:italic;">
+        No deferred questions saved.
+      </p>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--hairline); display:flex; justify-content:flex-end;">
+        <button id="clear-scratchpad-btn" type="button" class="btn btn-ghost">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE FEEDS (v4 LIVE RSS & GITHUB PAGES ENGINE) -->
+  <div id="feeds-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="feeds-title">
+    <div class="modal-panel" style="max-width:780px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="feeds-title" class="modal-title">Manage Feeds &amp; Press Engine</h2>
+          <p class="font-mono" style="margin:4px 0 0; font-size:11px; color:var(--ink-muted);">
+            Configure verified RSS/Atom feeds, CORS proxy, or copy the GitHub Pages edition.json schema.
+          </p>
+        </div>
+        <button id="close-feeds-btn" type="button" class="btn">Esc · Close</button>
+      </div>
+
+      <div style="padding:12px 14px; background:var(--surface); border:1px solid var(--hairline); border-radius:var(--radius); margin-bottom:16px; display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <label for="proxy-select" class="font-mono" style="font-size:11px; color:var(--ink-muted);">CORS Proxy:</label>
+            <select id="proxy-select" class="intent-select">
+              <option value="allorigins">AllOrigins Raw (default)</option>
+              <option value="rss2json">rss2json API (fallback)</option>
+              <option value="direct">Direct / Custom Proxy</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button id="copy-schema-btn" type="button" class="btn">Copy GitHub Action / edition.json Schema</button>
+            <button id="test-all-feeds-btn" type="button" class="btn btn-sage" style="padding:5px 12px; font-size:11px;">Test All Feeds</button>
+          </div>
+        </div>
+        <div id="custom-proxy-wrap" class="hidden" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <label for="custom-proxy-input" class="font-mono" style="font-size:11px; color:var(--ink-muted);">Custom Prefix (blank for direct):</label>
+          <input id="custom-proxy-input" type="url" class="search-input" style="padding:5px 10px; font-size:12px;" placeholder="https://your-worker.workers.dev/?url=" />
+        </div>
+      </div>
+
+      <div id="feeds-registry-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 3. STATE & PERSISTENCE (broadsheet_v4_state / broadsheet_v4_cache)
+      // =========================================================================
+      const STORAGE_KEY = 'broadsheet_v4_state';
+      const CACHE_KEY = 'broadsheet_v4_cache';
+      const PREV_STORAGE_KEY = 'broadsheet_v3_state';
+      const COOLDOWN_MS = 15 * 60 * 1000;
+
+      const DEFAULT_FEEDS = {
+        'world-affairs': [{ url: 'https://www.thehindu.com/news/international/feeder/default.rss', enabled: true }],
+        'ireland-europe': [
+          { url: 'https://www.rte.ie/feeds/rss/?index=/news', enabled: true },
+          { url: 'https://www.thejournal.ie/feed', enabled: true }
+        ],
+        'bengaluru-karnataka': [
+          { url: 'https://www.thehindu.com/news/cities/bangalore/feeder/default.rss', enabled: true },
+          { url: 'https://www.thehindu.com/news/national/karnataka/feeder/default.rss', enabled: true }
+        ],
+        'india-national': [
+          { url: 'https://www.thehindu.com/news/national/feeder/default.rss', enabled: true },
+          { url: 'https://indianexpress.com/section/india/feed/', enabled: true },
+          { url: 'https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml', enabled: true },
+          { url: 'https://www.business-standard.com/rss/home_page_top_stories.rss', enabled: true },
+          { url: 'https://www.livemint.com/rss/news', enabled: true }
+        ],
+        'systems-ai': [
+          { url: 'https://www.livemint.com/rss/AI', enabled: true },
+          { url: 'https://www.livemint.com/rss/technology', enabled: true }
+        ],
+        'science-deep-tech': [{ url: 'https://www.livemint.com/rss/technology', enabled: true }],
+        'midlands-westmeath': [],
+        'jobs-tech': [],
+        'career-craft': [],
+        'football-f1': [],
+        'chess-games': [],
+        'books-film': [],
+        'maker-lab': []
+      };
+
+      const DEFAULT_STATE = {
+        selectedDesks: [...ROUTINE_PRESETS['home-abroad']],
+        density: 5,
+        readIds: [],
+        budgetSeconds: 720, // 12 min
+        lookupsUsed: 0,
+        maxLookups: 3,
+        loopsAvoided: 0,
+        scratchpad: [],
+        proxyMode: 'allorigins',
+        customProxyUrl: '',
+        feeds: JSON.parse(JSON.stringify(DEFAULT_FEEDS)),
+        lastSyncAttempt: 0
+      };
+
+      let state = loadState();
+      let liveBriefsByDesk = loadCachedBriefs();
+      let feedStatusMap = {}; // url -> { status, count, time }
+      let editionSourceMode = Object.keys(liveBriefsByDesk).length ? 'CACHED' : 'ARCHIVE';
+      let editionMetaLabel = editionSourceMode === 'CACHED' ? 'OFFLINE ARCHIVE · Cached' : 'OFFLINE ARCHIVE · Baseline';
+      let elapsedSeconds = 0;
+      let timerInterval = null;
+      let searchOpenSeconds = 0;
+      let isSearchResultsOpen = false;
+      let isClosed = false;
+      let closedReason = null;
+      let activeBriefId = null;
+      let pendingQuery = '';
+      let lastZeroMatchQuery = '';
+      let nudgeIdx = 0;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(PREV_STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_STATE };
+          const p = JSON.parse(raw);
+          return {
+            selectedDesks: Array.isArray(p.selectedDesks) ? p.selectedDesks : [...DEFAULT_STATE.selectedDesks],
+            density: p.density === 3 ? 3 : 5,
+            readIds: Array.isArray(p.readIds) ? p.readIds : [],
+            budgetSeconds: Number(p.budgetSeconds) > 0 ? Number(p.budgetSeconds) : 720,
+            lookupsUsed: Number(p.lookupsUsed) || 0,
+            maxLookups: Number(p.maxLookups) >= 3 ? Number(p.maxLookups) : 3,
+            loopsAvoided: Number(p.loopsAvoided) || 0,
+            scratchpad: Array.isArray(p.scratchpad) ? p.scratchpad : [],
+            proxyMode: ['allorigins', 'rss2json', 'direct'].includes(p.proxyMode) ? p.proxyMode : 'allorigins',
+            customProxyUrl: typeof p.customProxyUrl === 'string' ? p.customProxyUrl : '',
+            feeds: p.feeds && typeof p.feeds === 'object' ? { ...JSON.parse(JSON.stringify(DEFAULT_FEEDS)), ...p.feeds } : JSON.parse(JSON.stringify(DEFAULT_FEEDS)),
+            lastSyncAttempt: Number(p.lastSyncAttempt) || 0
+          };
+        } catch (err) {
+          return { ...DEFAULT_STATE };
+        }
+      }
+
+      function loadCachedBriefs() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed.desks === 'object' ? parsed.desks : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveCachedBriefs(desksObj, label) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ updatedAt: Date.now(), label: label || '', desks: desksObj }));
+        } catch (err) {}
+      }
+
+      function safeHttpUrl(url) {
+        try {
+          const u = new URL(String(url || '').trim());
+          return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+        } catch (err) {
+          return '#';
+        }
+      }
+
+      function stripHtml(raw) {
+        const div = document.createElement('div');
+        div.innerHTML = String(raw || '');
+        return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function getDeskBriefs(deskId) {
+        const live = liveBriefsByDesk[deskId];
+        if (Array.isArray(live) && live.length > 0) return live.slice(0, 5);
+        return BRIEFS.filter(b => b.desk === deskId).slice(0, 5);
+      }
+
+      function getAllActiveBriefs() {
+        let all = [];
+        DESKS.forEach(d => { all = all.concat(getDeskBriefs(d.id)); });
+        return all;
+      }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Graceful fallback if storage is unavailable
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function getVisibleBriefs() {
+        let list = [];
+        DESKS.forEach(desk => {
+          if (!state.selectedDesks.includes(desk.id)) return;
+          list = list.concat(getDeskBriefs(desk.id).slice(0, state.density));
+        });
+        return list;
+      }
+
+      function getReadStats() {
+        const visible = getVisibleBriefs();
+        const readCount = visible.filter(b => state.readIds.includes(b.id)).length;
+        return { readCount, totalCount: visible.length, visible };
+      }
+
+      // =========================================================================
+      // 4. DETERMINISTIC RABBIT-HOLE GATEKEEPER
+      // =========================================================================
+      const SENSATIONAL_KEYWORDS = [
+        'reddit', 'youtube', 'twitter', 'x.com', 'tiktok', 'instagram', 'viral',
+        'drama', 'slams', 'destroys', 'exposed', 'leak', 'rumor', 'scandal',
+        'conspiracy', 'shock', 'hate', 'gossip', 'net worth', 'compilation',
+        'reaction', 'meme', 'tier list', 'shorts', 'reels', 'thread', 'breaking',
+        'live', 'controversy', 'feud', 'beef', 'claps back'
+      ];
+      const DOOMSCROLL_PHRASES = [
+        'latest', 'updates', 'what happened', 'everything about', 'top 10',
+        'best', 'why is everyone', 'news today'
+      ];
+      const GENERIC_SINGLE_WORDS = new Set(['news', 'tech', 'politics', 'india', 'ai']);
+
+      function evaluateGatekeeper(rawQuery) {
+        const q = rawQuery.trim().toLowerCase();
+        if (!q) return { triggered: false };
+
+        if (state.lookupsUsed >= state.maxLookups) {
+          return {
+            triggered: true,
+            type: 'quota',
+            eyebrow: 'Search Quota Exhausted',
+            reason: `You have used ${state.lookupsUsed} of ${state.maxLookups} finite lookups for this edition. Unlimited querying turns a calm edition back into a feed.`
+          };
+        }
+
+        const hitSensational = SENSATIONAL_KEYWORDS.find(k => q.includes(k));
+        if (hitSensational) {
+          return {
+            triggered: true,
+            type: 'sensational',
+            eyebrow: 'Editorial Gatekeeper · Social / Outrage Pattern',
+            reason: `Your query includes "${hitSensational}", a pattern that routinely pulls readers into endless reaction threads and sensationalist loops.`
+          };
+        }
+
+        const words = q.split(/\s+/).filter(Boolean);
+        const hitPhrase = DOOMSCROLL_PHRASES.find(p => q.includes(p));
+        if (hitPhrase || (words.length === 1 && GENERIC_SINGLE_WORDS.has(words[0]))) {
+          return {
+            triggered: true,
+            type: 'doomscroll',
+            eyebrow: 'Editorial Gatekeeper · Open-Ended Query',
+            reason: `Open-ended queries like "${rawQuery.trim()}" tend to invite endless doomscrolling instead of answering one specific question.`
+          };
+        }
+
+        return { triggered: false };
+      }
+
+      // =========================================================================
+      // 5. DOM REFERENCES
+      // =========================================================================
+      const timerPill = document.getElementById('timer-pill');
+      const budgetSelect = document.getElementById('budget-select');
+      const timeWarningBanner = document.getElementById('time-warning-banner');
+      const bloatBanner = document.getElementById('bloat-banner');
+      const lookupLabel = document.getElementById('lookup-label');
+      const searchForm = document.getElementById('search-form');
+      const searchInput = document.getElementById('search-input');
+      const searchIntent = document.getElementById('search-intent');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const gatekeeperCard = document.getElementById('gatekeeper-card');
+      const gkEyebrow = document.getElementById('gatekeeper-eyebrow');
+      const gkReason = document.getElementById('gatekeeper-reason');
+      const gkShowAnywayBtn = document.getElementById('gk-show-anyway-btn');
+      const gkUnlockHoldBtn = document.getElementById('gk-unlock-hold-btn');
+      const searchTimeBanner = document.getElementById('search-time-banner');
+      const searchResultsBox = document.getElementById('search-results-box');
+      const searchResultsMeta = document.getElementById('search-results-meta');
+      const searchResultsList = document.getElementById('search-results-list');
+      const searchZeroState = document.getElementById('search-zero-state');
+      const deskChips = document.getElementById('desk-chips');
+      const densityToggleBtn = document.getElementById('density-toggle-btn');
+      const feedContainer = document.getElementById('feed-container');
+      const emptyDesksState = document.getElementById('empty-desks-state');
+      const editionMain = document.getElementById('edition-main');
+      const editionClosed = document.getElementById('edition-closed');
+      const openScratchpadBtn = document.getElementById('open-scratchpad-btn');
+
+      // =========================================================================
+      // 6. RENDERING
+      // =========================================================================
+      function updateHeaderUI() {
+        const { readCount, totalCount } = getReadStats();
+        timerPill.textContent = `${formatTime(elapsedSeconds)} / ${formatTime(state.budgetSeconds)} · ${readCount}/${totalCount} read`;
+        const remaining = Math.max(0, state.maxLookups - state.lookupsUsed);
+        lookupLabel.textContent = `Finite Edition Lookup · Neutral Sources Only · ${remaining} of ${state.maxLookups} lookups remaining`;
+        openScratchpadBtn.textContent = `Deferred Scratchpad (${state.scratchpad.length})`;
+        densityToggleBtn.textContent = state.density === 5 ? '5 Full Briefs' : '3 Essentials';
+        budgetSelect.value = String(state.budgetSeconds);
+
+        const pct = state.budgetSeconds > 0 ? elapsedSeconds / state.budgetSeconds : 0;
+        if (!isClosed && pct >= 0.75) {
+          timerPill.classList.add('pill-warning');
+          timeWarningBanner.classList.remove('hidden');
+        } else {
+          timerPill.classList.remove('pill-warning');
+          timeWarningBanner.classList.add('hidden');
+        }
+
+        if (!isClosed && (state.selectedDesks.length > 4 || totalCount > 20)) {
+          bloatBanner.classList.remove('hidden');
+        } else {
+          bloatBanner.classList.add('hidden');
+        }
+      }
+
+      function renderDeskChips() {
+        deskChips.innerHTML = '';
+        DESKS.forEach(desk => {
+          const active = state.selectedDesks.includes(desk.id);
+          const capped = BRIEFS.filter(b => b.desk === desk.id).slice(0, state.density);
+          const readCount = capped.filter(b => state.readIds.includes(b.id)).length;
+          const allDone = capped.length > 0 && readCount >= capped.length;
+
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = `chip ${active ? 'active' : ''} ${active && allDone ? 'done' : ''}`;
+          chip.innerHTML = `<span class="chip-dot" aria-hidden="true"></span><span>${desk.name}</span><span style="opacity:0.78;">${readCount}/${capped.length}</span>`;
+          chip.addEventListener('click', () => {
+            if (active) state.selectedDesks = state.selectedDesks.filter(id => id !== desk.id);
+            else state.selectedDesks.push(desk.id);
+            saveState();
+            renderAll();
+            checkCompletionState();
+          });
+          deskChips.appendChild(chip);
+        });
+      }
+
+      function createBriefCard(brief, isLead, showDeskMeta) {
+        const isRead = state.readIds.includes(brief.id);
+        const desk = DESKS.find(d => d.id === brief.desk);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `brief-card ${isLead ? 'lead' : ''} ${isRead ? 'is-read' : ''}`;
+        btn.addEventListener('click', () => openReader(brief.id));
+
+        const top = document.createElement('div');
+        top.className = 'brief-top';
+        const leftSpan = document.createElement('span');
+        const numSpan = document.createElement('span');
+        numSpan.className = 'brief-num';
+        numSpan.textContent = brief.num;
+        leftSpan.appendChild(numSpan);
+        leftSpan.appendChild(document.createTextNode(` · ${brief.source}`));
+        const tag = document.createElement('span');
+        tag.className = 'source-tag';
+        tag.textContent = showDeskMeta && desk ? `${desk.name} · ${desk.neutrality}` : (desk ? desk.neutrality : 'Neutral');
+        top.appendChild(leftSpan);
+        top.appendChild(tag);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'brief-headline';
+        h3.textContent = brief.headline;
+
+        const ex = document.createElement('p');
+        ex.className = 'brief-excerpt';
+        ex.textContent = brief.gist;
+
+        const foot = document.createElement('div');
+        foot.className = 'brief-foot';
+        const meta = document.createElement('span');
+        meta.textContent = `${brief.date} · ${brief.readTime} read`;
+        const act = document.createElement('span');
+        act.className = 'brief-action';
+        act.textContent = isRead ? '✓ Read' : 'Read brief →';
+        foot.appendChild(meta);
+        foot.appendChild(act);
+
+        btn.appendChild(top);
+        btn.appendChild(h3);
+        btn.appendChild(ex);
+        btn.appendChild(foot);
+        return btn;
+      }
+
+      function renderFeed() {
+        feedContainer.innerHTML = '';
+        const visibleDesks = DESKS.filter(d => state.selectedDesks.includes(d.id));
+        if (visibleDesks.length === 0) {
+          emptyDesksState.classList.remove('hidden');
+          return;
+        }
+        emptyDesksState.classList.add('hidden');
+
+        visibleDesks.forEach(desk => {
+          const items = getDeskBriefs(desk.id).slice(0, state.density);
+          const section = document.createElement('section');
+          const header = document.createElement('div');
+          header.className = 'desk-section-header';
+          const title = document.createElement('h2');
+          title.className = 'desk-title';
+          title.textContent = desk.name;
+          const tag = document.createElement('span');
+          tag.className = 'desk-tag';
+          tag.textContent = desk.neutrality;
+          header.appendChild(title);
+          header.appendChild(tag);
+          section.appendChild(header);
+
+          const grid = document.createElement('div');
+          grid.className = 'desk-grid';
+          items.forEach((brief, idx) => grid.appendChild(createBriefCard(brief, idx === 0, false)));
+          section.appendChild(grid);
+          feedContainer.appendChild(section);
+        });
+      }
+
+      function renderScratchpad() {
+        const list = document.getElementById('scratch-list');
+        const empty = document.getElementById('scratch-empty');
+        list.innerHTML = '';
+        if (state.scratchpad.length === 0) {
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        state.scratchpad.forEach((item, idx) => {
+          const li = document.createElement('li');
+          li.className = 'scratch-item';
+          const span = document.createElement('span');
+          span.textContent = item;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-ghost';
+          del.style.padding = '3px 8px';
+          del.textContent = 'Delete';
+          del.addEventListener('click', () => {
+            state.scratchpad.splice(idx, 1);
+            saveState();
+            renderScratchpad();
+            updateHeaderUI();
+          });
+          li.appendChild(span);
+          li.appendChild(del);
+          list.appendChild(li);
+        });
+      }
+
+      function renderAll() {
+        updateHeaderUI();
+        renderDeskChips();
+        renderFeed();
+      }
+
+      // =========================================================================
+      // 7. SEARCH EXECUTION & CLEAR
+      // =========================================================================
+      function runNeutralSearch(rawQuery) {
+        const q = rawQuery.trim().toLowerCase();
+        if (!q) return;
+
+        state.lookupsUsed += 1;
+        saveState();
+        updateHeaderUI();
+
+        gatekeeperCard.classList.add('hidden');
+        searchResultsBox.classList.remove('hidden');
+        clearSearchBtn.classList.remove('hidden');
+        searchOpenSeconds = 0;
+        isSearchResultsOpen = true;
+        searchTimeBanner.classList.add('hidden');
+
+        const matches = getAllActiveBriefs().filter(b => {
+          const desk = DESKS.find(d => d.id === b.desk);
+          const hay = `${b.headline} ${b.gist} ${b.whyMatters} ${b.source} ${desk ? desk.name : ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        searchResultsList.innerHTML = '';
+        if (matches.length === 0) {
+          lastZeroMatchQuery = `${searchIntent.value}: ${rawQuery.trim()}`;
+          searchResultsMeta.textContent = `Finite Edition Lookup (${searchIntent.value}) · 0 matches for "${rawQuery.trim()}"`;
+          searchZeroState.classList.remove('hidden');
+        } else {
+          lastZeroMatchQuery = '';
+          searchZeroState.classList.add('hidden');
+          searchResultsMeta.textContent = `Finite Edition Lookup (${searchIntent.value}) · ${matches.length} verified neutral ${matches.length === 1 ? 'match' : 'matches'}`;
+          matches.forEach(b => searchResultsList.appendChild(createBriefCard(b, false, true)));
+        }
+      }
+
+      function clearSearch() {
+        searchInput.value = '';
+        pendingQuery = '';
+        lastZeroMatchQuery = '';
+        isSearchResultsOpen = false;
+        searchOpenSeconds = 0;
+        gatekeeperCard.classList.add('hidden');
+        searchTimeBanner.classList.add('hidden');
+        searchResultsBox.classList.add('hidden');
+        clearSearchBtn.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 8. READER MODAL, EDITION CLOSED & TIMER
+      // =========================================================================
+      function openReader(briefId) {
+        const brief = getAllActiveBriefs().find(b => b.id === briefId);
+        if (!brief) return;
+        activeBriefId = briefId;
+        const desk = DESKS.find(d => d.id === brief.desk);
+
+        document.getElementById('reader-desk').textContent = desk ? desk.name : brief.desk;
+        document.getElementById('reader-tag').textContent = desk ? desk.neutrality : 'Neutral';
+        document.getElementById('reader-headline').textContent = brief.headline;
+        document.getElementById('reader-meta').textContent = `${brief.source} · ${brief.date} · ${brief.readTime} read`;
+        document.getElementById('reader-gist').textContent = brief.gist;
+        document.getElementById('reader-why').textContent = brief.whyMatters;
+        document.getElementById('reader-neutrality').textContent = brief.neutralityNote || 'Verified neutral reporting inside today’s finite edition.';
+        document.getElementById('reader-source-link').href = safeHttpUrl(brief.url);
+        document.getElementById('reader-modal').classList.remove('hidden');
+      }
+
+      function closeReader() {
+        document.getElementById('reader-modal').classList.add('hidden');
+        activeBriefId = null;
+      }
+
+      function markActiveBriefRead() {
+        if (activeBriefId && !state.readIds.includes(activeBriefId)) {
+          state.readIds.push(activeBriefId);
+          saveState();
+        }
+      }
+
+      function showClosedScreen(reason) {
+        isClosed = true;
+        closedReason = reason;
+        editionMain.classList.add('hidden');
+        timeWarningBanner.classList.add('hidden');
+        bloatBanner.classList.add('hidden');
+        editionClosed.classList.remove('hidden');
+
+        const { readCount } = getReadStats();
+        document.getElementById('stat-time').textContent = formatTime(elapsedSeconds);
+        document.getElementById('stat-read').textContent = String(readCount);
+        document.getElementById('stat-loops').textContent = String(state.loopsAvoided + state.selectedDesks.length * 4);
+        document.getElementById('stat-neutral').textContent = '100%';
+        document.getElementById('nudge-text').textContent = REAL_WORLD_NUDGES[nudgeIdx];
+        updateHeaderUI();
+      }
+
+      function reopenEdition() {
+        isClosed = false;
+        closedReason = null;
+        if (elapsedSeconds >= state.budgetSeconds) {
+          state.budgetSeconds = elapsedSeconds + 180;
+          saveState();
+        }
+        editionClosed.classList.add('hidden');
+        editionMain.classList.remove('hidden');
+        renderAll();
+      }
+
+      function checkCompletionState() {
+        const { readCount, totalCount } = getReadStats();
+        if (totalCount > 0 && readCount >= totalCount && !isClosed) {
+          showClosedScreen('all-read');
+        }
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (document.hidden || isClosed) return;
+          elapsedSeconds += 1;
+          if (isSearchResultsOpen) {
+            searchOpenSeconds += 1;
+            if (searchOpenSeconds >= 90) {
+              searchTimeBanner.classList.remove('hidden');
+            }
+          }
+          updateHeaderUI();
+          if (elapsedSeconds >= state.budgetSeconds) showClosedScreen('time-up');
+        }, 1000);
+      }
+
+      // =========================================================================
+      // 9. PRESS-AND-HOLD UTILITY
+      // =========================================================================
+      function bindHoldButton(btnId, fillId, labelId, durationMs, idleText, activeText, onComplete) {
+        const btn = document.getElementById(btnId);
+        const fill = document.getElementById(fillId);
+        const label = document.getElementById(labelId);
+        let raf = null;
+        let start = 0;
+
+        function cancel() {
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+          fill.style.width = '0%';
+          label.textContent = idleText;
+        }
+        function begin(e) {
+          if (e.type === 'mousedown' && e.button !== 0) return;
+          cancel();
+          start = performance.now();
+          label.textContent = activeText;
+          function step(now) {
+            const pct = Math.min(100, ((now - start) / durationMs) * 100);
+            fill.style.width = `${pct}%`;
+            if (pct >= 100) {
+              cancel();
+              onComplete();
+            } else {
+              raf = requestAnimationFrame(step);
+            }
+          }
+          raf = requestAnimationFrame(step);
+        }
+        btn.addEventListener('mousedown', begin);
+        btn.addEventListener('touchstart', begin, { passive: true });
+        ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => btn.addEventListener(ev, cancel));
+      }
+
+      // =========================================================================
+      // 10. EXPORTS (OPML & JSON)
+      // =========================================================================
+      function downloadFile(filename, content, mime) {
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Downloaded ${filename}`);
+        } catch (err) {
+          showToast('Download unavailable in this browser context.');
+        }
+      }
+
+      function exportOPML() {
+        const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const outlines = DESKS.filter(d => state.selectedDesks.includes(d.id))
+          .map(d => `    <outline text="${esc(d.name)}" title="${esc(d.name)}" type="rss" xmlUrl="${esc(d.rss)}" />`)
+          .join('\n');
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<opml version="2.0">\n  <head>\n    <title>Broadsheet v3 Selected Desks</title>\n  </head>\n  <body>\n${outlines}\n  </body>\n</opml>`;
+        downloadFile('broadsheet-v3-desks.opml', xml, 'text/xml;charset=utf-8');
+      }
+
+      function exportJSON() {
+        const payload = {
+          edition: 'BROADSHEET v3 — Calm Daily Edition',
+          date: '2026-12-31',
+          selectedDesks: DESKS.filter(d => state.selectedDesks.includes(d.id)),
+          scratchpad: state.scratchpad,
+          briefs: getVisibleBriefs()
+        };
+        downloadFile('broadsheet-v3-edition.json', JSON.stringify(payload, null, 2), 'application/json');
+      }
+
+      // =========================================================================
+      // 11. EVENT LISTENERS
+      // =========================================================================
+      // 11. v4 MULTI-TIER LIVE FEED ENGINE (edition.json -> RSS -> Cache/Archive)
+      // =========================================================================
+      function updateSyncBadge() {
+        const pill = document.getElementById('sync-status-pill');
+        if (!pill) return;
+        pill.textContent = editionMetaLabel;
+        pill.classList.remove('is-live', 'is-warn');
+        if (editionSourceMode === 'LIVE' || editionSourceMode === 'SNAPSHOT') pill.classList.add('is-live');
+        else if (editionSourceMode === 'CACHED') pill.classList.add('is-warn');
+      }
+
+      async function fetchWithTimeout(url, timeoutMs, opts) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { ...(opts || {}), signal: ctrl.signal });
+          clearTimeout(t);
+          return res;
+        } catch (err) {
+          clearTimeout(t);
+          throw err;
+        }
+      }
+
+      function parseXmlFeed(xmlText, deskId, feedUrl) {
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        if (doc.querySelector('parsererror')) return [];
+        const host = (() => { try { return new URL(feedUrl).hostname.replace(/^www\./, ''); } catch (e) { return 'RSS Feed'; } })();
+        const items = Array.from(doc.querySelectorAll('item, entry'));
+        return items.map(el => {
+          const title = stripHtml(el.querySelector('title')?.textContent || '');
+          const linkEl = el.querySelector('link');
+          const link = (linkEl?.getAttribute('href') || linkEl?.textContent || '').trim();
+          const desc = stripHtml(el.querySelector('description, summary, content')?.textContent || '');
+          const pubRaw = (el.querySelector('pubDate, published, updated')?.textContent || '').trim();
+          const ts = pubRaw ? Date.parse(pubRaw) : 0;
+          return {
+            title,
+            link: safeHttpUrl(link),
+            desc: desc.slice(0, 320),
+            ts: Number.isNaN(ts) ? 0 : ts,
+            date: ts ? new Date(ts).toLocaleDateString('en-IE', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent',
+            source: host,
+            desk: deskId
+          };
+        }).filter(x => x.title && x.link !== '#');
+      }
+
+      function isSensationalHeadline(text) {
+        const low = text.toLowerCase();
+        return SENSATIONAL_KEYWORDS.some(k => low.includes(k));
+      }
+
+      async function fetchSingleFeed(deskId, feedUrl) {
+        const encoded = encodeURIComponent(feedUrl);
+        const candidates = [];
+        if (state.proxyMode === 'direct') {
+          const prefix = state.customProxyUrl.trim();
+          candidates.push({ url: prefix ? `${prefix}${encoded}` : feedUrl, type: 'xml' });
+        } else if (state.proxyMode === 'rss2json') {
+          candidates.push({ url: `https://api.rss2json.com/v1/api.json?rss_url=${encoded}`, type: 'rss2json' });
+          candidates.push({ url: `https://api.allorigins.win/raw?url=${encoded}`, type: 'xml' });
+        } else {
+          candidates.push({ url: `https://api.allorigins.win/raw?url=${encoded}`, type: 'xml' });
+          candidates.push({ url: `https://api.rss2json.com/v1/api.json?rss_url=${encoded}`, type: 'rss2json' });
+        }
+
+        for (const c of candidates) {
+          try {
+            const res = await fetchWithTimeout(c.url, 6000);
+            if (!res.ok) continue;
+            if (c.type === 'rss2json') {
+              const j = await res.json();
+              if (j.status === 'ok' && Array.isArray(j.items)) {
+                const host = (() => { try { return new URL(feedUrl).hostname.replace(/^www\./, ''); } catch (e) { return 'RSS Feed'; } })();
+                return j.items.map(it => ({
+                  title: stripHtml(it.title),
+                  link: safeHttpUrl(it.link),
+                  desc: stripHtml(it.description || it.content).slice(0, 320),
+                  ts: it.pubDate ? (Date.parse(it.pubDate) || 0) : 0,
+                  date: it.pubDate ? new Date(it.pubDate).toLocaleDateString('en-IE', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent',
+                  source: host,
+                  desk: deskId
+                })).filter(x => x.title && x.link !== '#');
+              }
+            } else {
+              const xml = await res.text();
+              const parsed = parseXmlFeed(xml, deskId, feedUrl);
+              if (parsed.length > 0) return parsed;
+            }
+          } catch (err) {
+            // Try next fallback candidate
+          }
+        }
+        throw new Error('CORS or timeout');
+      }
+
+      async function runEditionRefresh(opts = {}) {
+        const { manual = false, force = false } = opts;
+        if (manual && !force && state.lastSyncAttempt && (Date.now() - state.lastSyncAttempt) < COOLDOWN_MS) {
+          const mins = Math.max(1, Math.round((Date.now() - state.lastSyncAttempt) / 60000));
+          document.getElementById('cooldown-text').textContent = `You pulled an edition ${mins} minute${mins === 1 ? '' : 's'} ago. Nothing urgent changes between presses — return to the real world.`;
+          document.getElementById('cooldown-banner').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('cooldown-banner').classList.add('hidden');
+        editionMetaLabel = 'CHECKING PRESS…';
+        updateSyncBadge();
+
+        // Tier A: Pre-compiled ./edition.json snapshot (preferred on GitHub Pages)
+        if (!force) {
+          try {
+            const res = await fetchWithTimeout('./edition.json', 4000, { cache: 'no-store' });
+            if (res.ok) {
+              const snap = await res.json();
+              if (snap && snap.desks && typeof snap.desks === 'object') {
+                liveBriefsByDesk = snap.desks;
+                editionSourceMode = 'SNAPSHOT';
+                const stamp = snap.updatedAt ? new Date(snap.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Today';
+                editionMetaLabel = `EDITION.JSON · Compiled ${stamp}`;
+                saveCachedBriefs(liveBriefsByDesk, editionMetaLabel);
+                state.lastSyncAttempt = Date.now();
+                saveState();
+                updateSyncBadge();
+                renderAll();
+                return;
+              }
+            }
+          } catch (err) {
+            // Fall through to Tier B
+          }
+        }
+
+        // Tier B: Direct browser live RSS fetch
+        let totalFetched = 0;
+        const nextDesks = { ...liveBriefsByDesk };
+        const nowLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        await Promise.all(DESKS.map(async desk => {
+          const entries = (state.feeds[desk.id] || []).filter(f => f.enabled && safeHttpUrl(f.url) !== '#');
+          if (entries.length === 0) return;
+          const rawItems = [];
+          await Promise.all(entries.map(async entry => {
+            try {
+              const items = await fetchSingleFeed(desk.id, entry.url);
+              feedStatusMap[entry.url] = { status: 'Live', count: items.length, time: nowLabel };
+              rawItems.push(...items);
+            } catch (err) {
+              feedStatusMap[entry.url] = { status: 'Blocked/CORS', count: 0, time: nowLabel };
+            }
+          }));
+
+          if (rawItems.length > 0) {
+            const seen = new Set();
+            const clean = rawItems
+              .filter(it => !isSensationalHeadline(it.title))
+              .filter(it => {
+                const key = it.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+              })
+              .sort((a, b) => b.ts - a.ts)
+              .slice(0, 5)
+              .map((it, idx) => ({
+                id: `live-${desk.id}-${idx + 1}`,
+                desk: desk.id,
+                num: String(idx + 1).padStart(2, '0'),
+                headline: it.title,
+                source: it.source,
+                date: it.date,
+                readTime: '2 min',
+                url: it.link,
+                gist: it.desc || 'Summary unavailable in source feed. Open the original link to read the full report.',
+                whyMatters: 'Live neutral dispatch capped at 5 briefs per desk to keep your edition finite.',
+                neutralityNote: `Fetched via ${state.proxyMode} from configured neutral feed.`
+              }));
+            if (clean.length > 0) {
+              nextDesks[desk.id] = clean;
+              totalFetched += clean.length;
+            }
+          }
+        }));
+
+        state.lastSyncAttempt = Date.now();
+        saveState();
+
+        if (totalFetched > 0) {
+          liveBriefsByDesk = nextDesks;
+          editionSourceMode = 'LIVE';
+          editionMetaLabel = `LIVE RSS · ${totalFetched} items updated`;
+          saveCachedBriefs(liveBriefsByDesk, editionMetaLabel);
+        } else {
+          editionSourceMode = Object.keys(liveBriefsByDesk).length ? 'CACHED' : 'ARCHIVE';
+          editionMetaLabel = editionSourceMode === 'CACHED' ? 'OFFLINE ARCHIVE · Cached' : 'OFFLINE ARCHIVE · Baseline';
+        }
+        updateSyncBadge();
+        renderAll();
+        renderFeedsModal();
+      }
+
+      function renderFeedsModal() {
+        const container = document.getElementById('feeds-registry-list');
+        if (!container) return;
+        container.innerHTML = '';
+        document.getElementById('proxy-select').value = state.proxyMode;
+        document.getElementById('custom-proxy-input').value = state.customProxyUrl;
+        document.getElementById('custom-proxy-wrap').classList.toggle('hidden', state.proxyMode !== 'direct');
+
+        DESKS.forEach(desk => {
+          const row = document.createElement('div');
+          row.className = 'feed-row';
+          const top = document.createElement('div');
+          top.className = 'feed-row-top';
+          const nameEl = document.createElement('strong');
+          nameEl.className = 'font-mono';
+          nameEl.style.fontSize = '12px';
+          nameEl.textContent = desk.name;
+          const entries = state.feeds[desk.id] || [];
+          const hasLive = entries.some(e => feedStatusMap[e.url]?.status === 'Live');
+          const deskBadge = document.createElement('span');
+          deskBadge.className = `sync-badge ${hasLive ? 'is-live' : ''}`;
+          deskBadge.textContent = entries.length === 0 ? 'Archive Only' : (hasLive ? 'Live' : 'No URL Tested');
+          top.appendChild(nameEl);
+          top.appendChild(deskBadge);
+          row.appendChild(top);
+
+          if (desk.id === 'midlands-westmeath' && entries.length === 0) {
+            const note = document.createElement('p');
+            note.style.margin = '0';
+            note.style.fontSize = '12px';
+            note.style.color = 'var(--ink-muted)';
+            note.textContent = 'Paste an exact XML URL from westmeathindependent.ie/rss-2/ below to enable live Midlands/Athlone updates.';
+            row.appendChild(note);
+          }
+
+          entries.forEach((entry, idx) => {
+            const item = document.createElement('div');
+            item.className = 'feed-url-item';
+            const st = feedStatusMap[entry.url];
+            const b = document.createElement('span');
+            b.className = `sync-badge ${st?.status === 'Live' ? 'is-live' : (st?.status === 'Blocked/CORS' ? 'is-warn' : '')}`;
+            b.textContent = st ? `${st.status} (${st.count}) · ${st.time}` : (entry.enabled ? 'Ready' : 'Paused');
+            const urlTxt = document.createElement('span');
+            urlTxt.style.flex = '1 1 200px';
+            urlTxt.style.wordBreak = 'break-all';
+            urlTxt.textContent = entry.url;
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.className = 'btn btn-ghost';
+            rm.style.padding = '2px 7px';
+            rm.textContent = 'Remove';
+            rm.addEventListener('click', () => {
+              state.feeds[desk.id].splice(idx, 1);
+              saveState();
+              renderFeedsModal();
+            });
+            item.appendChild(b);
+            item.appendChild(urlTxt);
+            item.appendChild(rm);
+            row.appendChild(item);
+          });
+
+          const addWrap = document.createElement('div');
+          addWrap.style.display = 'flex';
+          addWrap.style.gap = '6px';
+          const inp = document.createElement('input');
+          inp.type = 'url';
+          inp.className = 'search-input';
+          inp.style.padding = '5px 9px';
+          inp.style.fontSize = '12px';
+          inp.placeholder = '+ Add RSS URL (https://...)';
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn';
+          addBtn.textContent = '+ Add';
+          addBtn.addEventListener('click', () => {
+            const cleaned = safeHttpUrl(inp.value);
+            if (cleaned === '#') { showToast('Enter a valid http:// or https:// RSS URL.'); return; }
+            if (!Array.isArray(state.feeds[desk.id])) state.feeds[desk.id] = [];
+            state.feeds[desk.id].push({ url: cleaned, enabled: true });
+            saveState();
+            renderFeedsModal();
+            showToast(`Added feed to ${desk.name}.`);
+          });
+          addWrap.appendChild(inp);
+          addWrap.appendChild(addBtn);
+          row.appendChild(addWrap);
+          container.appendChild(row);
+        });
+      }
+
+      // Wire v4 UI controls
+      document.getElementById('refresh-edition-btn').addEventListener('click', () => runEditionRefresh({ manual: true, force: false }));
+      bindHoldButton(
+        'force-resync-btn', 'force-resync-fill', 'force-resync-label',
+        3000, 'Force Re-Sync Anyway (Hold 3s)', 'Keep holding…',
+        () => runEditionRefresh({ manual: true, force: true })
+      );
+      document.getElementById('open-feeds-btn').addEventListener('click', () => { renderFeedsModal(); toggleModal('feeds-modal', true); });
+      document.getElementById('close-feeds-btn').addEventListener('click', () => toggleModal('feeds-modal', false));
+      document.getElementById('feeds-modal').addEventListener('click', e => {
+        if (e.target.id === 'feeds-modal') toggleModal('feeds-modal', false);
+      });
+      document.getElementById('proxy-select').addEventListener('change', e => {
+        state.proxyMode = e.target.value;
+        saveState();
+        renderFeedsModal();
+      });
+      document.getElementById('custom-proxy-input').addEventListener('change', e => {
+        state.customProxyUrl = e.target.value.trim();
+        saveState();
+      });
+      document.getElementById('test-all-feeds-btn').addEventListener('click', () => runEditionRefresh({ manual: true, force: true }));
+      document.getElementById('copy-schema-btn').addEventListener('click', () => {
+        const schema = JSON.stringify({
+          updatedAt: new Date().toISOString(),
+          editionLabel: 'Morning Edition',
+          desks: { 'world-affairs': [{ id: 'wa-1', desk: 'world-affairs', num: '01', headline: '...', source: 'The Hindu', date: 'Dec 31, 2026', readTime: '2 min', url: 'https://...', gist: '...', whyMatters: '...', neutralityNote: '...' }] }
+        }, null, 2);
+        const ta = document.createElement('textarea');
+        ta.value = schema;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Copied edition.json schema.'); } catch (err) { showToast('Copy unavailable.'); }
+        document.body.removeChild(ta);
+      });
+
+      // Boot
+      renderScratchpad();
+      renderAll();
+      updateSyncBadge();
+      startTimer();
+      // Single non-polling refresh on page load
+      runEditionRefresh({ manual: false, force: false });
+    })();
+  </script>
+</body>
+</html>
